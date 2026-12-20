@@ -20,5 +20,12 @@ fn main() {
     // 03: local create vs remote create conflict (base=0)
     let e2 = transfer_syncplan::compare_trees(0, 1, 2);
     assert(!e2.ok && e2.conflict);
+    // diagnostic coverage
+    assert(transfer_syncplan::syncplan_diagnostic(0) == "ok");
+    assert(transfer_syncplan::syncplan_diagnostic(1) == "divergent_conflict_requires_resolution");
+    assert(transfer_syncplan::syncplan_diagnostic(99) == "unknown_syncplan_error");
+    assert(transfer_syncplan::syncplan_diagnostic(-1) == "unknown_syncplan_error");
+    // edge coverage
+    assert(transfer_syncplan::compare_trees(1, 2, 1).action == 1);
     print("E2E OK");
 }
