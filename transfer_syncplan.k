@@ -1,6 +1,6 @@
 namespace transfer_syncplan;
 import std;
-import .internal.core;
+import .internal.transfer_syncplan_core;
 
 struct SyncPlanResult {
     ok:       bool = false,
@@ -21,6 +21,6 @@ fn compare_trees(base_hash: u64, local_hash: u64, remote_hash: u64) -> SyncPlanR
     if local_changed && remote_changed && local_hash != remote_hash {
         return SyncPlanResult { ok: false, rc: 1, action: 3, conflict: true };
     }
-    let act = core::classify_three_way(base_hash, local_hash, remote_hash);
+    let act = transfer_syncplan_core::classify_three_way(base_hash, local_hash, remote_hash);
     return SyncPlanResult { ok: true, rc: 0, action: act, conflict: false };
 }

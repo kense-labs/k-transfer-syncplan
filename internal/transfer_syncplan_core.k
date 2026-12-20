@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_syncplan_core;
 import std;
 
 // Actions: 0=NOOP, 1=PUSH_LOCAL, 2=PULL_REMOTE, 3=CONFLICT
