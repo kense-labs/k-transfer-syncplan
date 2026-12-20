@@ -1,0 +1,8 @@
+{
+  "scope": "三方基准双向同步计划器：比较 (base, local, remote) 内容摘要，精确判定无操作、推送、拉取与双向冲突。",
+  "domain": "基准/本地/远端三方摘要（含 0 表示缺失/删除）的全组合分类与冲突阻断。",
+  "mutant": [
+    "local_changed && remote_changed && local_hash != remote_hash",
+    "local_changed && remote_changed && local_hash == remote_hash"
+  ]
+}
