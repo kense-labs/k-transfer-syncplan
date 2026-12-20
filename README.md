@@ -1,6 +1,6 @@
 # k-transfer-syncplan
 
-K0518 · 双向同步计划 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0518 · 双向同步计划 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 三方基准双向同步计划器：比较 (base, local, remote) 内容摘要，精确判定无操作、推送、拉取与双向冲突。
 
@@ -11,7 +11,7 @@ K0518 · 双向同步计划 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_syncplan;`：
 
 ```sh
-k add kense-labs/k-transfer-syncplan --version "^0.1.0"
+k add kense-labs/k-transfer-syncplan --version "^0.1.1"
 k lock
 k audit
 ```
