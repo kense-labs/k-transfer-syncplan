@@ -9,13 +9,13 @@ struct SyncPlanResult {
     conflict: bool = false,
 }
 
-fn syncplan_diagnostic(rc: i64) -> const u8[:] {
+inline fn syncplan_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "divergent_conflict_requires_resolution"; }
     return "unknown_syncplan_error";
 }
 
-fn compare_trees(base_hash: u64, local_hash: u64, remote_hash: u64) -> SyncPlanResult {
+inline fn compare_trees(base_hash: u64, local_hash: u64, remote_hash: u64) -> SyncPlanResult {
     let local_changed = local_hash != base_hash;
     let remote_changed = remote_hash != base_hash;
     if local_changed && remote_changed && local_hash != remote_hash {
